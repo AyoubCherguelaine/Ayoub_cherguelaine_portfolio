@@ -1,12 +1,13 @@
 import Link from "next/link"
 import { FileText, Bot, Database } from "lucide-react"
 import { profileSnapshot } from "@/lib/portfolio-data"
+import { TiltCard } from "@/components/motion/TiltCard"
 
 export default function About({ github }: { github: typeof profileSnapshot.github }) {
   return (
     <section
       id="about"
-      className="section-anchor reveal-up bg-background py-24 px-4 sm:px-6 lg:px-8"
+      className="section-anchor bg-background py-24 px-4 sm:px-6 lg:px-8"
     >
       <div className="mx-auto max-w-6xl space-y-8">
         <div className="section-heading space-y-3">
@@ -23,7 +24,7 @@ export default function About({ github }: { github: typeof profileSnapshot.githu
         </p>
 
         <div className="about-services grid sm:grid-cols-3 gap-6 pt-2">
-          <div className="hover-lift flex flex-col justify-between rounded-lg border border-border bg-card p-6 transition-all duration-300 hover:border-primary/60">
+          <TiltCard max={6} className="flex flex-col justify-between rounded-lg border border-border bg-card p-6 hover:border-primary/60">
             <div>
               <div className="mb-3 inline-flex rounded-md bg-primary/10 p-2.5 text-primary">
                 <FileText className="h-5 w-5" />
@@ -45,9 +46,9 @@ export default function About({ github }: { github: typeof profileSnapshot.githu
                 353,580-document public dataset
               </Link>.
             </div>
-          </div>
+          </TiltCard>
 
-          <div className="hover-lift flex flex-col justify-between rounded-lg border border-border bg-card p-6 transition-all duration-300 hover:border-primary/60">
+          <TiltCard max={6} className="flex flex-col justify-between rounded-lg border border-border bg-card p-6 hover:border-primary/60">
             <div>
               <div className="mb-3 inline-flex rounded-md bg-primary/10 p-2.5 text-primary">
                 <Bot className="h-5 w-5" />
@@ -73,9 +74,9 @@ export default function About({ github }: { github: typeof profileSnapshot.githu
                 Paseetah
               </a>.
             </div>
-          </div>
+          </TiltCard>
 
-          <div className="hover-lift flex flex-col justify-between rounded-lg border border-border bg-card p-6 transition-all duration-300 hover:border-primary/60">
+          <TiltCard max={6} className="flex flex-col justify-between rounded-lg border border-border bg-card p-6 hover:border-primary/60">
             <div>
               <div className="mb-3 inline-flex rounded-md bg-primary/10 p-2.5 text-primary">
                 <Database className="h-5 w-5" />
@@ -93,7 +94,7 @@ export default function About({ github }: { github: typeof profileSnapshot.githu
                 Paseetah real-estate pipelines
               </a>.
             </div>
-          </div>
+          </TiltCard>
         </div>
 
         <div className="rounded-lg border border-border bg-card p-4">

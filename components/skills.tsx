@@ -134,7 +134,7 @@ export default function Skills() {
   return (
     <section
       id="skills"
-      className="section-anchor reveal-up bg-muted py-24 px-4 sm:px-6 lg:px-8"
+      className="section-anchor bg-muted py-24 px-4 sm:px-6 lg:px-8"
     >
       <div className="mx-auto max-w-6xl space-y-8">
         <div className="section-heading space-y-3">

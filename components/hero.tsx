@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react"
 import Image from "next/image"
 import { ArrowDownRight, Calendar, Github, Linkedin, Download } from "lucide-react"
 import { profileSnapshot } from "@/lib/portfolio-data"
@@ -13,7 +14,7 @@ function LanguageNetwork() {
   })
 
   return (
-    <div className="language-network" aria-hidden="true">
+    <div className="language-network hero-rise" style={rise(200)} aria-hidden="true">
       <svg viewBox="0 0 500 500" className="network-sculpture">
         <defs>
           <radialGradient id="network-glow">
@@ -81,10 +82,28 @@ function LanguageNetwork() {
   )
 }
 
+const rise = (ms: number) => ({ "--rise-delay": `${ms}ms` }) as CSSProperties
+
 export default function Hero({ github }: { github: typeof profileSnapshot.github }) {
   return (
-    <section id="home" className="portfolio-hero reveal-up">
-      <div className="hero-topline">
+    <section id="home" className="portfolio-hero">
+      <div aria-hidden="true" className="hero-ambient">
+        <div className="hero-glow absolute -top-1/3 -left-[10%] h-[34rem] w-[34rem] rounded-full bg-primary opacity-[0.10] blur-[120px]" />
+        <div
+          className="hero-glow absolute top-1/4 -right-[12%] h-[30rem] w-[30rem] rounded-full bg-[#8fa277] opacity-[0.12] blur-[130px]"
+          style={{ animationDelay: "-7s" }}
+        />
+        <div
+          className="absolute inset-0 opacity-[0.06]"
+          style={{
+            backgroundImage:
+              "linear-gradient(rgba(193,247,96,0.7) 1px, transparent 1px), linear-gradient(90deg, rgba(193,247,96,0.7) 1px, transparent 1px)",
+            backgroundSize: "44px 44px",
+            maskImage: "radial-gradient(ellipse at 60% 40%, #000 25%, transparent 72%)",
+          }}
+        />
+      </div>
+      <div className="hero-topline hero-rise" style={rise(0)}>
         <span className="eyebrow availability">
           <span />
           Available for projects &amp; retainers
@@ -95,23 +114,23 @@ export default function Hero({ github }: { github: typeof profileSnapshot.github
       </div>
       <div className="hero-layout">
         <div className="hero-copy">
-          <h1>
+          <h1 className="hero-rise" style={rise(90)}>
             Ayoub
             <br />
             <span className="text-primary">Cherguelaine</span>
           </h1>
-          <h2>Applied AI Engineer</h2>
-          <p>
+          <h2 className="hero-rise" style={rise(160)}>Applied AI Engineer</h2>
+          <p className="hero-rise" style={rise(220)}>
             I build Arabic/English document AI and agent systems for legal, insurance &amp; trade-finance teams — from scanned PDF to source-verified answer.
           </p>
-          <div className="hero-focus-tags">
+          <div className="hero-focus-tags hero-rise" style={rise(280)}>
             <code>Document AI</code>
             <span className="divider">·</span>
             <code>AI Agents</code>
             <span className="divider">·</span>
             <code>Data Engineering</code>
           </div>
-          <div className="hero-cta-block">
+          <div className="hero-cta-block hero-rise" style={rise(340)}>
             <div className="hero-actions">
               <a
                 href="https://cal.com/ayoub-cherguelaine-nsa8kv/15min"
@@ -136,7 +155,7 @@ export default function Hero({ github }: { github: typeof profileSnapshot.github
               </a>
             </div>
           </div>
-          <div className="hero-socials">
+          <div className="hero-socials hero-rise" style={rise(400)}>
             <a
               href="https://github.com/AyoubCherguelaine"
               target="_blank"
@@ -173,7 +192,7 @@ export default function Hero({ github }: { github: typeof profileSnapshot.github
         </div>
         <LanguageNetwork />
       </div>
-      <div className="hero-proof">
+      <div className="hero-proof hero-rise" style={rise(460)}>
         <div>
           <strong>
             {github.publicRepos}

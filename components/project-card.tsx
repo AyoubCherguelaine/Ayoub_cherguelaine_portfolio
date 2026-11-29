@@ -3,6 +3,7 @@ import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
 
 import type { Project } from "@/lib/portfolio-data"
+import { TiltCard } from "@/components/motion/TiltCard"
 
 type CardPreview = Pick<Project, "id" | "title" | "summary" | "coverImage">
 export type ProjectPreview = CardPreview & Pick<Project, "tags">
@@ -23,6 +24,7 @@ export default function ProjectCard({
 
   return (
     <article className="h-full min-w-0">
+      <TiltCard max={4} className="h-full">
       <Link
         href={`/projects/${project.id}`}
         aria-labelledby={titleId}
@@ -50,6 +52,7 @@ export default function ProjectCard({
           </span>
         </div>
       </Link>
+      </TiltCard>
     </article>
   )
 }

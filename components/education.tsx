@@ -41,7 +41,7 @@ export default function Education() {
   return (
     <section
       id="education"
-      className="section-anchor reveal-up bg-background py-24 px-4 sm:px-6 lg:px-8"
+      className="section-anchor bg-background py-24 px-4 sm:px-6 lg:px-8"
     >
       <div className="mx-auto max-w-6xl space-y-12">
         <div className="section-heading space-y-3">

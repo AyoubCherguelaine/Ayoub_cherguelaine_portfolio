@@ -5,7 +5,22 @@ import type { Metadata } from "next"
 import { Analytics } from "@vercel/analytics/next"
 import { DM_Sans, Manrope, Geist_Mono } from "next/font/google"
 import { absoluteUrl, siteConfig } from "@/lib/site-config"
+import { ScrollProgress } from "@/components/motion/ScrollProgress"
+import { ScrollReveal } from "@/components/motion/ScrollReveal"
 import "./globals.css"
+
+// Below-the-fold elements that fade/slide in on scroll (applied after hydration).
+const revealSelectors = [
+  "main section h2",
+  ".section-heading > p",
+  ".about-services > div",
+  ".selected-work article",
+  ".experience-row",
+  ".skill-services > div",
+  ".education-item",
+  ".contact-links > a",
+  "[aria-labelledby=\"catalog-heading\"] ul.grid > li",
+]
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
@@ -86,7 +101,9 @@ export default function RootLayout({
       <body
         className={`${dmSans.variable} ${manrope.variable} ${geistMono.variable} font-sans antialiased`}
       >
+        <ScrollProgress />
         <VisitorAnalytics>{children}</VisitorAnalytics>
+        <ScrollReveal selectors={revealSelectors} />
         <Analytics />
       </body>
     </html>

@@ -4,7 +4,7 @@ import { profileSnapshot } from "@/lib/portfolio-data"
 
 export default function Contact() {
   return (
-    <section id="contact" className="contact-section section-anchor reveal-up">
+    <section id="contact" className="contact-section section-anchor">
       <div className="mx-auto max-w-6xl space-y-10">
         <div className="space-y-3">
           <span className="eyebrow">06 / CONTACT</span>

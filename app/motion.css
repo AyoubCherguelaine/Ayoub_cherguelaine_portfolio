@@ -1,0 +1,116 @@
+/* Immersive landing UI — motion primitives. Import once from app/globals.css. */
+body { overflow-x: clip; }
+
+/* ---------- Motion ---------- */
+
+/* Scroll reveal (classes added by <ScrollReveal /> after hydration). Uses the individual
+   `translate` property so it composes with `.tilt-card` transforms. */
+.reveal {
+  transition:
+    opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+    translate 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal:not(.is-visible) {
+  opacity: 0;
+  translate: 0 32px;
+  filter: blur(6px);
+}
+
+/* Hero entrance — pure CSS so it runs before JavaScript loads. */
+@keyframes hero-rise {
+  from { opacity: 0; translate: 0 24px; filter: blur(8px); }
+  to   { opacity: 1; translate: 0 0; filter: blur(0); }
+}
+.hero-rise {
+  animation: hero-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--rise-delay, 0ms);
+}
+
+/* Ambient glow blobs behind the hero. */
+@keyframes hero-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50%      { transform: translate3d(6%, -8%, 0) scale(1.12); }
+}
+.hero-glow {
+  animation: hero-drift 14s ease-in-out infinite;
+}
+
+/* Infinite marquee */
+@keyframes marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-50%, 0, 0); }
+}
+.marquee {
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee-track {
+  animation: marquee linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* 3D tilt cards */
+.tilt-card {
+  position: relative;
+  transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.4s ease;
+  will-change: transform;
+}
+.tilt-card[data-tilting] {
+  transition: transform 0.12s linear, box-shadow 0.4s ease;
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(193, 247, 96, 0.35);
+}
+.tilt-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--glare-x, 50%) var(--glare-y, 50%),
+    rgba(193, 247, 96, 0.35),
+    transparent 55%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  mix-blend-mode: screen;
+}
+.tilt-card[data-tilting]::after {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise,
+  .hero-glow,
+  .marquee-track {
+    animation: none;
+  }
+  .reveal:not(.is-visible) {
+    opacity: 1;
+    translate: none;
+    filter: none;
+  }
+  .tilt-card {
+    transform: none !important;
+  }
+}
+
+/* Portfolio hero: clip the ambient glow and keep copy above it. */
+.portfolio-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.hero-ambient {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.hero-marquee {
+  padding: 22px 0 34px;
+}
