@@ -1,11 +1,10 @@
 import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowLeft, ArrowRight, ExternalLink, Github, Play } from "lucide-react"
+import { ArrowLeft, ArrowRight, ArrowUpRight, CalendarDays, Code2, ExternalLink, Github, Play, UsersRound } from "lucide-react"
 import { notFound } from "next/navigation"
 
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
+import { RollingLabel } from "@/components/motion/rolling-label"
 import {
   getProjectById,
   profileSnapshot,
@@ -112,19 +111,13 @@ function CaseStudyNotes({
   notes: { title: string; content: string }[]
 }) {
   return (
-    <section aria-labelledby={id} className="py-3 sm:py-5">
-      <h2 id={id} className="project-display mb-6 text-[clamp(2.25rem,4vw,3.25rem)] sm:mb-8">
-        {title}
-      </h2>
-      <div className="divide-y divide-(--work-border) border-y border-(--work-border)">
+    <section id={id} aria-labelledby={`${id}-heading`} className="case-study-section">
+      <h2 id={`${id}-heading`} className="case-study-heading project-display">{title}</h2>
+      <div className="case-study-notes">
         {notes.map((note) => (
-          <div key={note.title} className="grid gap-2 py-5 sm:py-7 md:grid-cols-[minmax(0,1fr)_minmax(0,2.5fr)] md:gap-8">
-            <h3 className="text-lg leading-snug font-semibold text-(--work-accent) sm:text-xl">
-              {note.title}
-            </h3>
-            <p className="max-w-[67ch] text-base leading-[1.75] text-(--work-muted)">
-              {note.content}
-            </p>
+          <div key={note.title} className="case-study-note">
+            <h3>{note.title}</h3>
+            <p>{note.content}</p>
           </div>
         ))}
       </div>
@@ -156,11 +149,20 @@ export default async function ProjectDetailsPage({ params }: PageProps) {
     notFound()
   }
 
-  const videoEmbedUrl = getVideoEmbedUrl(project.links.video)
+  const { video, demo, github, status } = project.links
+  const videoEmbedUrl = getVideoEmbedUrl(video)
+  const sections = [
+    { id: "project-overview", label: "Overview" },
+    { id: "project-context", label: "Case study" },
+    ...(videoEmbedUrl ? [{ id: "demo-video", label: "Demo" }] : []),
+    ...(project.screenshots?.length ? [{ id: "screenshots", label: "Screenshots" }] : []),
+    { id: "implementation-details", label: "Implementation" },
+    { id: "public-evidence", label: "Public evidence" },
+  ]
   const overview = [
-    { title: "Timeline", content: project.details.timeline },
-    { title: "Role & Scope", content: project.details.roleScope },
-    { title: "Team Setup", content: project.details.teamSetup },
+    { title: "Timeline", content: project.details.timeline, icon: CalendarDays },
+    { title: "Role & scope", content: project.details.roleScope, icon: Code2 },
+    { title: "Team setup", content: project.details.teamSetup, icon: UsersRound },
   ]
   const contextNotes = [
     { title: "Problem", content: project.problem },
@@ -194,95 +196,112 @@ export default async function ProjectDetailsPage({ params }: PageProps) {
     timeZone: "UTC",
   }).format(new Date(`${latestVerification}T00:00:00Z`))
 
+  const cover = project.heroImage?.src ?? project.coverImage
+
   return (
-    <main className="portfolio-shell project-showcase min-h-screen bg-background px-4 py-14 text-foreground sm:px-6 lg:px-8">
-      <article className="mx-auto max-w-5xl space-y-10">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <Button asChild variant="outline" size="sm">
-            <Link href="/projects">
-              <ArrowLeft className="h-4 w-4" />
-              Back to projects
-            </Link>
-          </Button>
-          <Badge
-            variant="outline"
-            className="border-primary/30 px-3 py-1 text-primary"
-          >
-            Case Study
-          </Badge>
+    <main className="portfolio-inner project-showcase case-study min-h-screen">
+      <article className="case-study-body">
+        <div className="case-study-topline">
+          <Link href="/projects" className="project-text-link">
+            <ArrowLeft size={16} aria-hidden="true" /> Back to projects
+          </Link>
+          {status && <span className="case-study-status">{statusLabel[status]}</span>}
         </div>
 
-        <header className="space-y-5">
-          <h1 className="text-4xl font-medium tracking-tight text-balance sm:text-6xl">
-            {project.title}
-          </h1>
-          <p className="max-w-3xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            {project.summary}
-          </p>
-
-          <div className="flex flex-wrap gap-2">
-            {project.tags.map((tag) => (
-              <Badge key={tag} variant="secondary" className="text-xs">
-                {tag}
-              </Badge>
-            ))}
-          </div>
-          <div className="flex flex-wrap items-center gap-3" aria-label="Project links">
-            {project.links.video && (
-              <Button asChild size="lg" className="min-h-11">
-                <a href={videoEmbedUrl ? "#demo-video" : project.links.video}>
-                  <Play aria-hidden="true" />
-                  Watch Demo
+        <header className="inner-heading case-study-intro hero-rise">
+          <span className="eyebrow">Case study</span>
+          <h1 className="project-display">{project.title}</h1>
+          <p>{project.summary}</p>
+          {(video || demo || github) && (
+            <div className="case-study-actions" aria-label="Project links" role="group">
+              {video && (
+                <a
+                  href={videoEmbedUrl ? "#demo-video" : video}
+                  target={videoEmbedUrl ? undefined : "_blank"}
+                  rel={videoEmbedUrl ? undefined : "noopener noreferrer"}
+                  className="primary-action"
+                >
+                  <Play size={16} aria-hidden="true" />
+                  <RollingLabel>Watch demo</RollingLabel>
                 </a>
-              </Button>
-            )}
-            {project.links.demo && (
-              <Button asChild size="lg" variant={project.links.video ? "outline" : "default"} className="min-h-11">
-                <a href={project.links.demo} target="_blank" rel="noopener noreferrer">
-                  <ExternalLink aria-hidden="true" />
-                  Live Demo
+              )}
+              {demo && (
+                <a href={demo} target="_blank" rel="noopener noreferrer" className={video ? "secondary-action" : "primary-action"}>
+                  <RollingLabel>{demo.startsWith("https://huggingface.co/") ? "View on Hugging Face" : "Live demo"}</RollingLabel>
+                  <ArrowUpRight size={16} aria-hidden="true" />
                 </a>
-              </Button>
-            )}
-            {project.links.github && (
-              <Button asChild size="lg" variant={project.links.demo || project.links.video ? "outline" : "default"} className="min-h-11">
-                <a href={project.links.github} target="_blank" rel="noopener noreferrer">
-                  <Github aria-hidden="true" />
-                  Repository
+              )}
+              {github && (
+                <a href={github} target="_blank" rel="noopener noreferrer" className={demo || video ? "secondary-action" : "primary-action"}>
+                  <Github size={16} aria-hidden="true" />
+                  <RollingLabel>Repository</RollingLabel>
                 </a>
-              </Button>
-            )}
-            {project.links.status && (
-              <Badge variant="outline" className="border-primary/30 text-primary">
-                {statusLabel[project.links.status]}
-              </Badge>
-            )}
-          </div>
+              )}
+            </div>
+          )}
         </header>
 
+        <a
+          href={cover}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Open full-size image: ${project.title}`}
+          className="case-study-cover case-media-link hero-rise"
+        >
+          <div className={`case-study-cover-media ${project.heroImage?.focusClassName ? "aspect-[1280/790]" : ""}`}>
+            <Image
+              src={cover}
+              alt={project.heroImage?.alt ?? `${project.title} cover`}
+              width={project.heroImage?.width ?? (project.screenshots?.length ? 1600 : 1200)}
+              height={project.heroImage?.height ?? (project.screenshots?.length ? 1200 : 720)}
+              sizes="(min-width: 1160px) 1080px, calc(100vw - 60px)"
+              priority
+              className={project.heroImage?.focusClassName ?? "h-auto w-full"}
+            />
+          </div>
+          <span className="catalog-card-arrow" aria-hidden="true"><ArrowUpRight size={18} /></span>
+        </a>
+
+        <div className="case-study-index">
+          <ul className="catalog-card-tags" aria-label="Project tags" role="list">
+            {project.tags.map((tag) => <li key={tag}>{tag}</li>)}
+          </ul>
+          <nav aria-label="In this case study">
+            {sections.map(({ id, label }) => <a key={id} href={`#${id}`}>{label}</a>)}
+          </nav>
+        </div>
+
+        <section id="project-overview" aria-labelledby="project-overview-heading" className="case-study-section">
+          <h2 id="project-overview-heading" className="case-study-heading project-display">Project overview</h2>
+          <dl className="case-study-overview">
+            {overview.map(({ title, content, icon: Icon }) => (
+              <div key={title} className="case-study-panel">
+                <dt>
+                  <span className="portfolio-mark"><Icon size={19} aria-hidden="true" /></span>
+                  {title}
+                </dt>
+                <dd>{content}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <CaseStudyNotes id="project-context" title="Problem, solution & impact" notes={contextNotes} />
+
         {videoEmbedUrl && (
-          <section id="demo-video" aria-labelledby="demo-video-heading" className="scroll-mt-8 space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <h2 id="demo-video-heading" className="text-2xl font-semibold">
-                Project Demo
-              </h2>
-              <a
-                href={project.links.video}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-              >
-                Watch on YouTube
-                <ExternalLink className="h-4 w-4" aria-hidden="true" />
+          <section id="demo-video" aria-labelledby="demo-video-heading" className="case-study-section">
+            <div className="case-study-section-header">
+              <h2 id="demo-video-heading" className="case-study-heading project-display">Project demo</h2>
+              <a href={video} target="_blank" rel="noopener noreferrer" className="project-text-link">
+                Watch on YouTube <ExternalLink size={16} aria-hidden="true" />
               </a>
             </div>
-            <div className="aspect-video overflow-hidden rounded-xl border border-border/80 bg-black">
+            <div className="case-study-video">
               <iframe
                 src={videoEmbedUrl}
                 title={`${project.title} — demo video`}
                 width="1280"
                 height="720"
-                className="h-full w-full border-0"
                 loading="lazy"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 referrerPolicy="strict-origin-when-cross-origin"
@@ -292,180 +311,93 @@ export default async function ProjectDetailsPage({ params }: PageProps) {
           </section>
         )}
 
-        <a
-          href={project.heroImage?.src ?? project.coverImage}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`Open full-size image: ${project.title}`}
-          className={`relative block overflow-hidden rounded-xl border border-border/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${project.heroImage?.focusClassName ? "aspect-[1280/790]" : ""}`}
-        >
-          <Image
-            src={project.heroImage?.src ?? project.coverImage}
-            alt={project.heroImage?.alt ?? `${project.title} cover`}
-            width={project.heroImage?.width ?? (project.screenshots?.length ? 1600 : 1200)}
-            height={project.heroImage?.height ?? (project.screenshots?.length ? 1200 : 720)}
-            sizes="(min-width: 1088px) 1280px, 125vw"
-            priority
-            className={project.heroImage?.focusClassName ?? "h-auto w-full object-cover"}
-          />
-        </a>
-
         {project.screenshots?.length ? (
-          <section className="space-y-5" aria-labelledby="screenshots-heading">
-            <div className="space-y-2">
-              <h2 id="screenshots-heading" className="text-2xl font-semibold">
-                Inside the Platform
-              </h2>
-              <p className="text-sm text-muted-foreground">
-                Screenshots from the running application. Open any image to inspect it at full size.
-              </p>
-            </div>
-            <div className="grid gap-6 md:grid-cols-2">
+          <section id="screenshots" aria-labelledby="screenshots-heading" className="case-study-section">
+            <h2 id="screenshots-heading" className="case-study-heading project-display">Inside the platform</h2>
+            <div className="case-study-gallery">
               {project.screenshots.map((screenshot) => (
-                <figure key={screenshot.src} className="overflow-hidden rounded-xl border border-border bg-card/70">
+                <figure key={screenshot.src} className="case-study-panel">
                   <a
                     href={screenshot.src}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="block transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
+                    className="case-study-screenshot case-media-link"
                     aria-label={`Open full-size image: ${screenshot.alt}`}
                   >
                     <Image
                       src={screenshot.src}
                       alt={screenshot.alt}
-                      width={screenshot.width}
-                      height={screenshot.height}
-                      sizes="(min-width: 768px) 500px, calc(100vw - 32px)"
-                      className="h-auto w-full"
+                      fill
+                      sizes="(min-width: 1160px) 525px, (min-width: 641px) 46vw, calc(100vw - 64px)"
                     />
+                    <span className="catalog-card-arrow" aria-hidden="true"><ArrowUpRight size={18} /></span>
                   </a>
-                  <figcaption className="p-4 text-sm leading-relaxed text-muted-foreground">
-                    {screenshot.caption}
-                  </figcaption>
+                  <figcaption>{screenshot.caption}</figcaption>
                 </figure>
               ))}
             </div>
           </section>
         ) : null}
 
-        <section aria-label="Project overview">
-          <dl className="grid divide-y divide-(--work-border) border-y border-(--work-border) md:grid-cols-3 md:divide-x md:divide-y-0">
-            {overview.map(({ title, content }) => (
-              <div key={title} className="py-5 md:px-6 md:py-6 md:first:pl-0 md:last:pr-0">
-                <dt className="text-lg font-semibold text-(--work-accent)">{title}</dt>
-                <dd className="mt-2 max-w-[67ch] text-base leading-relaxed text-(--work-muted)">
-                  {content}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </section>
+        <CaseStudyNotes id="implementation-details" title="Implementation details" notes={implementationNotes} />
 
-        <CaseStudyNotes id="project-context" title="Context" notes={contextNotes} />
-        <CaseStudyNotes id="implementation-details" title="Implementation Details" notes={implementationNotes} />
-
-        <section className="space-y-4 rounded-xl border border-border bg-card/70 p-6">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-xl font-semibold">Public Evidence</h2>
-            {publicEvidence.length > 0 && (
-              <p className="text-xs text-muted-foreground">
-                Last verified: {verifiedLabel}
-              </p>
-            )}
+        <section id="public-evidence" aria-labelledby="public-evidence-heading" className="case-study-section">
+          <div className="case-study-section-header">
+            <h2 id="public-evidence-heading" className="case-study-heading project-display">Public evidence</h2>
+            {publicEvidence.length > 0 && <p className="case-study-verification">Last verified {verifiedLabel}</p>}
           </div>
 
           {publicEvidence.length > 0 ? (
-            <div className="grid gap-4 md:grid-cols-2">
+            <ul className="case-study-evidence" role="list">
               {publicEvidence.map((evidence) => {
                 const metrics = formatMetrics(evidence.metrics)
 
                 return (
-                  <div
-                    key={evidence.url}
-                    className="rounded-xl border border-border bg-background/70 p-4"
-                  >
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h3 className="text-sm font-semibold text-foreground">
-                        {evidence.label}
-                      </h3>
-                      <Badge
-                        variant="outline"
-                        className="border-primary/30 text-primary"
-                      >
-                        {evidencePlatformLabel[evidence.platform]}
-                      </Badge>
-                    </div>
-
-                    <a
-                      href={evidence.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-2 inline-flex break-all text-sm font-medium text-primary transition-colors hover:text-chart-2"
-                    >
-                      {evidence.url}
+                  <li key={evidence.url}>
+                    <a href={evidence.url} target="_blank" rel="noopener noreferrer" className="case-study-panel case-study-evidence-card">
+                      <p className="catalog-card-category">{evidencePlatformLabel[evidence.platform]}</p>
+                      <h3>{evidence.label}</h3>
+                      <span className="catalog-card-arrow" aria-hidden="true"><ArrowUpRight size={18} /></span>
+                      {metrics.length > 0 && (
+                        <ul className="catalog-card-tags" aria-label="Public metrics" role="list">
+                          {metrics.map((metric) => <li key={metric}>{metric}</li>)}
+                        </ul>
+                      )}
                     </a>
-
-                    {metrics.length > 0 && (
-                      <div className="mt-3 flex flex-wrap gap-2">
-                        {metrics.map((metric) => (
-                          <Badge
-                            key={metric}
-                            variant="secondary"
-                            className="text-xs"
-                          >
-                            {metric}
-                          </Badge>
-                        ))}
-                      </div>
-                    )}
-                  </div>
+                  </li>
                 )
               })}
-            </div>
-          ) : project.links.status === "demo_only" && project.links.video ? (
-            <div className="space-y-3 text-sm leading-relaxed text-muted-foreground">
-              <p>
-                The demo video is the only public project artifact. Source code is
-                private and is not available as open source.
-              </p>
-              <Button asChild>
-                <a href={project.links.video} target="_blank" rel="noopener noreferrer">
-                  <Play aria-hidden="true" />
-                  Watch Demo
-                </a>
-              </Button>
-            </div>
+            </ul>
           ) : (
-            <p className="text-sm leading-relaxed text-muted-foreground">
-              This case study summarizes production work delivered under private
-              repositories and confidentiality constraints. Public artifacts are
-              intentionally omitted while keeping the implementation narrative
-              transparent.
-            </p>
+            <div className="case-study-panel case-study-evidence-empty">
+              {status === "demo_only" && video ? (
+                <>
+                  <p>The demo video is the only public project artifact. The source code is private.</p>
+                  <a href={video} target="_blank" rel="noopener noreferrer" className="project-text-link">
+                    Watch demo <ArrowUpRight size={16} aria-hidden="true" />
+                  </a>
+                </>
+              ) : (
+                <p>{status === "private" ? "Project repositories and assets are private." : "This case study has no additional public artifacts."}</p>
+              )}
+            </div>
           )}
         </section>
 
-        <section className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
-          {previousProject ? (
-            <Button asChild variant="outline" size="sm">
-              <Link href={`/projects/${previousProject.id}`}>
-                <ArrowLeft className="h-4 w-4" />
-                {previousProject.title}
-              </Link>
-            </Button>
-          ) : (
-            <span />
+        <nav className="case-study-pagination" aria-label="More projects">
+          {previousProject && (
+            <Link href={`/projects/${previousProject.id}`} className="case-study-panel">
+              <span className="catalog-card-arrow" aria-hidden="true"><ArrowLeft size={18} /></span>
+              <span><span className="catalog-card-category">Previous project</span><strong>{previousProject.title}</strong></span>
+            </Link>
           )}
-
-          {nextProject ? (
-            <Button asChild variant="outline" size="sm">
-              <Link href={`/projects/${nextProject.id}`}>
-                {nextProject.title}
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </Button>
-          ) : null}
-        </section>
+          {nextProject && (
+            <Link href={`/projects/${nextProject.id}`} className="case-study-panel case-study-next">
+              <span><span className="catalog-card-category">Next project</span><strong>{nextProject.title}</strong></span>
+              <span className="catalog-card-arrow" aria-hidden="true"><ArrowRight size={18} /></span>
+            </Link>
+          )}
+        </nav>
       </article>
     </main>
   )

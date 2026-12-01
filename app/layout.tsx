@@ -3,31 +3,28 @@ import type React from "react"
 import type { Metadata } from "next"
 
 import { Analytics } from "@vercel/analytics/next"
-import { DM_Sans, Manrope, Geist_Mono } from "next/font/google"
+import { Geist, Geist_Mono, Caveat } from "next/font/google"
 import { absoluteUrl, siteConfig } from "@/lib/site-config"
-import { ScrollProgress } from "@/components/motion/ScrollProgress"
+import Navigation from "@/components/navigation"
 import { ScrollReveal } from "@/components/motion/ScrollReveal"
 import "./globals.css"
 
 // Below-the-fold elements that fade/slide in on scroll (applied after hydration).
 const revealSelectors = [
-  "main section h2",
-  ".section-heading > p",
-  ".about-services > div",
-  ".selected-work article",
-  ".experience-row",
+  ".section-heading",
+  ".about-intro > p",
+  ".about-stats",
+  ".about-services > article",
+  ".featured-carousel",
   ".skill-services > div",
   ".education-item",
-  ".contact-links > a",
-  "[aria-labelledby=\"catalog-heading\"] ul.grid > li",
+  ".contact-section",
+  ".case-study section",
+  ".catalog-grid > li",
 ]
 
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  variable: "--font-dm-sans",
-})
-
-const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope" })
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist" })
+const caveat = Caveat({ subsets: ["latin"], variable: "--font-caveat" })
 
 const geistMono = Geist_Mono({
   subsets: ["latin"],
@@ -42,11 +39,12 @@ export const metadata: Metadata = {
   },
   description: siteConfig.description,
   keywords: [
+    "Applied AI Engineer",
+    "AI Agents",
+    "Workflow Automation",
     "Document AI",
-    "Document AI Engineer",
     "OCR",
     "RAG",
-    "AI Agents",
     "Legal AI",
     "Trade Finance",
     "Arabic NLP",
@@ -97,11 +95,11 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en">
       <body
-        className={`${dmSans.variable} ${manrope.variable} ${geistMono.variable} font-sans antialiased`}
+        className={`${geist.variable} ${caveat.variable} ${geistMono.variable} font-sans antialiased`}
       >
-        <ScrollProgress />
+        <Navigation />
         <VisitorAnalytics>{children}</VisitorAnalytics>
         <ScrollReveal selectors={revealSelectors} />
         <Analytics />

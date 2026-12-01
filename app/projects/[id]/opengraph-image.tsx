@@ -42,9 +42,9 @@ export default async function ProjectOpenGraphImage({
         flexDirection: "column",
         justifyContent: "space-between",
         padding: "56px",
-        color: "#f1f1e9",
+        color: "#060612",
         background:
-          "linear-gradient(135deg, #10110f 0%, #191b17 65%, #344525 100%)",
+          "linear-gradient(135deg, #f5f4f3 0%, #f8f6f3 65%, #c1f760 100%)",
       }}
     >
       <div
@@ -53,7 +53,7 @@ export default async function ProjectOpenGraphImage({
           gap: 12,
           alignItems: "center",
           fontSize: 22,
-          color: "#c1f760",
+          color: "#365512",
         }}
       >
         <span>Case Study</span>
@@ -77,7 +77,7 @@ export default async function ProjectOpenGraphImage({
           style={{
             display: "flex",
             fontSize: 26,
-            color: "#a3a69b",
+            color: "#62626b",
             maxWidth: "90%",
           }}
         >
@@ -90,7 +90,7 @@ export default async function ProjectOpenGraphImage({
           display: "flex",
           justifyContent: "space-between",
           fontSize: 22,
-          color: "#c1f760",
+          color: "#365512",
         }}
       >
         <span>{tags}</span>

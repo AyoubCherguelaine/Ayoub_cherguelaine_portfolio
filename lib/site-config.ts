@@ -3,9 +3,9 @@ const baseUrl = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || "https:/
 export const siteConfig = {
   name: "Ayoub Cherguelaine",
   role: "Applied AI Engineer",
-  title: "Ayoub Cherguelaine - Applied AI Engineer | Document AI & Agents",
+  title: "Ayoub Cherguelaine - Applied AI Engineer | AI Agents & Automation",
   description:
-    "I build Arabic/English document AI and agent systems for legal, insurance & trade-finance teams — from scanned PDF to source-verified answer. Available for projects & retainers.",
+    "I build AI agents and applied AI systems for workflow automation, data tools, and document intelligence. Available for projects and retainers.",
   url: baseUrl,
   email: "cherguelainea@gmail.com",
   location: "Riyadh, Saudi Arabia",

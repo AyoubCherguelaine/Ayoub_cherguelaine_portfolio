@@ -44,8 +44,8 @@ export default function Education() {
       className="section-anchor bg-background py-24 px-4 sm:px-6 lg:px-8"
     >
       <div className="mx-auto max-w-6xl space-y-12">
-        <div className="section-heading space-y-3">
-          <span className="eyebrow text-muted-foreground">05 / EDUCATION</span>
+        <div className="section-heading centered-heading">
+          <span className="eyebrow text-muted-foreground">Background</span>
           <h2 className="text-4xl font-medium tracking-tight">
             Education & Certifications
           </h2>

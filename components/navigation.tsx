@@ -1,92 +1,114 @@
 "use client"
 
-import { useState } from "react"
-import { ArrowUpRight, Menu, X } from "lucide-react"
+import { useEffect, useRef, useState } from "react"
+import Link from "next/link"
+import { usePathname } from "next/navigation"
+import { ChevronsRight, Github, Linkedin } from "lucide-react"
+import { siteConfig } from "@/lib/site-config"
+import { RollingLabel } from "@/components/motion/rolling-label"
+
+const links = [
+  { href: "/", label: "Home" },
+  { href: "/#about", label: "About" },
+  { href: "/#projects", label: "Selected work" },
+  { href: "/projects", label: "All projects" },
+  { href: "/#contact", label: "Contact" },
+]
+
+const sectionLinks = [
+  { href: "/#experience", label: "Experience" },
+  { href: "/#skills", label: "Skills" },
+  { href: "/#education", label: "Education" },
+]
 
 export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false)
+  const container = useRef<HTMLElement>(null)
+  const toggle = useRef<HTMLButtonElement>(null)
+  const pathname = usePathname()
 
-  const links = [
-    { href: "#home", label: "Home" },
-    { href: "#about", label: "About" },
-    { href: "#projects", label: "Projects" },
-    { href: "#experience", label: "Experience" },
-    { href: "#skills", label: "Skills" },
-    { href: "#education", label: "Education" },
-  ]
+  useEffect(() => {
+    if (!isOpen) return
+
+    function closeOnEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setIsOpen(false)
+        toggle.current?.focus()
+      }
+    }
+
+    function closeOnOutsideClick(event: PointerEvent) {
+      if (!container.current?.contains(event.target as Node)) setIsOpen(false)
+    }
+
+    document.addEventListener("keydown", closeOnEscape)
+    document.addEventListener("pointerdown", closeOnOutsideClick)
+    return () => {
+      document.removeEventListener("keydown", closeOnEscape)
+      document.removeEventListener("pointerdown", closeOnOutsideClick)
+    }
+  }, [isOpen])
+
+  const localHref = (href: string) => pathname === "/" && href.startsWith("/#") ? href.slice(1) : href
 
   return (
-    <nav
-      aria-label="Main navigation"
-      className="portfolio-navigation sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur"
-    >
-      <div className="mx-auto portfolio-container">
-        <div className="flex items-center justify-between gap-4 min-h-24">
-          <a
-            href="#home"
-            className="nav-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
-          >
-            <span aria-hidden="true">
-              ac<span className="text-primary">↗</span>
-            </span>
-            <span className="sr-only">Ayoub Cherguelaine</span>
-          </a>
-
-          <div className="hidden items-center gap-3 md:flex">
-            <div className="flex items-center gap-5">
-              {links.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  className="text-xs font-medium text-muted-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
-                >
-                  {link.label}
-                </a>
-              ))}
-            </div>
-          </div>
-
-          <a href="#contact" className="nav-contact hidden sm:inline-flex">
-            Book a Call
-            <ArrowUpRight size={15} />
-          </a>
-
+    <>
+      <div className="nav-scrim" aria-hidden="true" data-open={isOpen} />
+      <nav
+        ref={container}
+        className="portfolio-navigation"
+        aria-label="Main navigation"
+        data-open={isOpen}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) setIsOpen(false)
+        }}
+      >
+        <div className="nav-bar">
+          <Link href="/" className="nav-brand" onClick={() => setIsOpen(false)} aria-label="Ayoub Cherguelaine, home">
+            <span className="portfolio-mark" aria-hidden="true"><ChevronsRight size={23} strokeWidth={3.4} /></span>
+            Ayoub<span className="nav-brand-suffix"> C.</span>
+          </Link>
           <button
-            className="p-2 text-muted-foreground transition-colors hover:text-primary md:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
-            onClick={() => setIsOpen(!isOpen)}
-            aria-label={
-              isOpen ? "Close navigation menu" : "Open navigation menu"
-            }
-            aria-expanded={isOpen}
-            aria-controls="mobile-navigation"
+            ref={toggle}
+            className="nav-toggle"
             type="button"
+            aria-expanded={isOpen}
+            aria-controls="portfolio-menu"
+            aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+            onClick={() => setIsOpen(!isOpen)}
           >
-            {isOpen ? <X size={24} /> : <Menu size={24} />}
+            <span aria-hidden="true" />
+            <span aria-hidden="true" />
           </button>
+          <div className="nav-cta">
+            <Link href={pathname === "/" ? "#contact" : "/#contact"} className="secondary-action" onClick={() => setIsOpen(false)}>
+              <RollingLabel>Get in touch</RollingLabel>
+            </Link>
+          </div>
         </div>
-
-        {isOpen && (
-          <div id="mobile-navigation" className="space-y-2 pb-4 md:hidden">
-            {links.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="block rounded-md px-3 py-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-card hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+        <div id="portfolio-menu" className="nav-panel" inert={!isOpen}>
+          <div>
+            {links.map(({ href, label }) => (
+              <Link
+                key={href}
+                href={localHref(href)}
+                className="nav-menu-link"
+                aria-current={pathname === href ? "page" : undefined}
                 onClick={() => setIsOpen(false)}
               >
-                {link.label}
-              </a>
+                <RollingLabel>{label}</RollingLabel>
+              </Link>
             ))}
-            <a
-              href="#contact"
-              className="block px-3 py-2 text-sm text-primary"
-              onClick={() => setIsOpen(false)}
-            >
-              Book a Call
-            </a>
+            <div className="nav-menu-footer">
+              {sectionLinks.map(({ href, label }) => (
+                <Link key={href} href={localHref(href)} onClick={() => setIsOpen(false)}>{label}</Link>
+              ))}
+              <a href={siteConfig.links.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Github size={16} /></a>
+              <a href={siteConfig.links.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Linkedin size={16} /></a>
+            </div>
           </div>
-        )}
-      </div>
-    </nav>
+        </div>
+      </nav>
+    </>
   )
 }

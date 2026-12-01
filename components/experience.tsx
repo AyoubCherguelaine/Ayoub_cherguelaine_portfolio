@@ -4,17 +4,18 @@ export default function Experience() {
   return (
     <section
       id="experience"
+      aria-labelledby="experience-title"
       className="section-anchor bg-background py-24 px-4 sm:px-6 lg:px-8"
     >
       <div className="mx-auto max-w-6xl space-y-8">
-        <div className="section-heading space-y-3">
-          <span className="eyebrow text-muted-foreground">03 / EXPERIENCE</span>
-          <h2 className="text-4xl font-medium tracking-tight">Experience</h2>
+        <div className="section-heading centered-heading">
+          <span className="eyebrow text-muted-foreground">Career</span>
+          <h2 id="experience-title" className="text-4xl font-medium tracking-tight">Experience</h2>
         </div>
 
-        <div className="space-y-4">
+        <ul className="experience-list" role="list">
           {experiences.map((exp) => (
-            <article key={exp.id} className="experience-row">
+            <li key={exp.id} className="experience-row">
               <p className="experience-date">{exp.period}</p>
               <div className="space-y-5">
                 <div>
@@ -58,9 +59,9 @@ export default function Experience() {
                   </ul>
                 )}
               </div>
-            </article>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   )

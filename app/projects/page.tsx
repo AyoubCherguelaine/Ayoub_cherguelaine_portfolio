@@ -1,6 +1,4 @@
 import type { Metadata } from "next"
-import Link from "next/link"
-import { ArrowLeft } from "lucide-react"
 
 import ProjectCatalog from "@/components/project-catalog"
 import { projects } from "@/lib/portfolio-data"
@@ -12,6 +10,24 @@ export const metadata: Metadata = {
   alternates: { canonical: absoluteUrl("/projects") },
 }
 
+const catalogLabels: Partial<Record<string, { format: string; category: string }>> = {
+  "qatari-legal-ai": { format: "Research workspace", category: "Legal AI" },
+  "doctool-document-ai": { format: "Web platform", category: "Document AI" },
+  "mustashar-data-platform": { format: "Data platform", category: "AI agents" },
+  "ocr-service": { format: "Open-source API", category: "Document AI" },
+  "drive-like-document-platform": { format: "Web application", category: "Document management" },
+  "lc-management-app": { format: "Operations platform", category: "Trade finance" },
+  "saudi-arabic-dialect-models": { format: "Language models", category: "Arabic NLP" },
+  "lfm-coding-agent": { format: "Fine-tuned model", category: "Coding agents" },
+  "ai-legal-assistant": { format: "Agent service", category: "Legal AI" },
+  "insurance-success-predictor": { format: "Assessment platform", category: "Insurance AI" },
+  "chat-with-database": { format: "Analytics workspace", category: "AI agents" },
+  "bart-mnli-cnn-news": { format: "Classification model", category: "Applied NLP" },
+  "bert-arxiv-metadata": { format: "Fine-tuned model", category: "Applied NLP" },
+  "company-document-dataset-v2": { format: "Public dataset", category: "Document AI" },
+  "noble-spending": { format: "Web application", category: "Personal finance" },
+}
+
 export default function ProjectsPage() {
   const catalog = projects
     .slice()
@@ -19,19 +35,14 @@ export default function ProjectsPage() {
       Number(b.visibility === "featured") - Number(a.visibility === "featured")
       || (a.priority ?? Number.MAX_SAFE_INTEGER) - (b.priority ?? Number.MAX_SAFE_INTEGER),
     )
-    .map(({ id, title, summary, coverImage, tags }) => ({ id, title, summary, coverImage, tags }))
+    .map(({ id, title, summary, coverImage, tags }) => ({ id, title, summary, coverImage, tags, ...catalogLabels[id] }))
 
   return (
-    <main className="project-showcase min-h-screen bg-(--work-base) px-[6%] py-10 sm:py-16">
-      <div className="mx-auto max-w-7xl">
-        <Link href="/#projects" className="project-text-link">
-          <ArrowLeft size={16} aria-hidden="true" /> Back to portfolio
-        </Link>
-        <header className="mt-7 mb-9 sm:mt-10 sm:mb-12">
-          <h1 className="project-display text-[clamp(3.25rem,7vw,6rem)]">All Projects</h1>
-          <p className="mt-3 max-w-xl text-(--work-muted)">
-            Explore case studies in applied AI, data engineering, and software.
-          </p>
+    <main className="project-showcase portfolio-inner catalog-page min-h-screen">
+      <div className="mx-auto max-w-[1624px]">
+        <header className="inner-heading hero-rise">
+          <h1 className="project-display">Project Showcase</h1>
+          <p>Explore case studies in applied AI, data engineering, and software.</p>
         </header>
         <ProjectCatalog projects={catalog} />
       </div>

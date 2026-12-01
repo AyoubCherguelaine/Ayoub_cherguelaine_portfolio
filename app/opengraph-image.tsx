@@ -19,9 +19,9 @@ export default function OpenGraphImage() {
         flexDirection: "column",
         justifyContent: "space-between",
         padding: "56px",
-        color: "#f1f1e9",
+        color: "#060612",
         background:
-          "linear-gradient(135deg, #10110f 0%, #191b17 65%, #344525 100%)",
+          "linear-gradient(135deg, #f5f4f3 0%, #f8f6f3 65%, #c1f760 100%)",
       }}
     >
       <div
@@ -29,12 +29,12 @@ export default function OpenGraphImage() {
           display: "flex",
           gap: 12,
           fontSize: 24,
-          color: "#c1f760",
+          color: "#365512",
         }}
       >
-        <span>AI</span>
+        <span>AI Agents</span>
         <span>•</span>
-        <span>NLP</span>
+        <span>Applied AI</span>
         <span>•</span>
         <span>Automation</span>
       </div>
@@ -43,10 +43,9 @@ export default function OpenGraphImage() {
         <div style={{ fontSize: 68, fontWeight: 800, lineHeight: 1.05 }}>
           {siteConfig.name}
         </div>
-        <div style={{ fontSize: 34, color: "#d4dfc4" }}>{siteConfig.role}</div>
-        <div style={{ fontSize: 24, color: "#a3a69b", maxWidth: "88%" }}>
-          Production-grade language systems, agentic workflows, and document
-          intelligence projects.
+        <div style={{ fontSize: 34, color: "#365512" }}>{siteConfig.role}</div>
+        <div style={{ fontSize: 24, color: "#62626b", maxWidth: "88%" }}>
+          AI agents, workflow automation, and document intelligence.
         </div>
       </div>
 
@@ -55,7 +54,7 @@ export default function OpenGraphImage() {
           display: "flex",
           justifyContent: "space-between",
           fontSize: 22,
-          color: "#c1f760",
+          color: "#365512",
         }}
       >
         <span>{new URL(siteConfig.url).hostname}</span>

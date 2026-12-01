@@ -7,25 +7,9 @@ import Experience from "@/components/experience"
 import Skills from "@/components/skills"
 import Education from "@/components/education"
 import Contact from "@/components/contact"
-import Navigation from "@/components/navigation"
-import { Marquee } from "@/components/motion/Marquee"
+import ProjectGallery from "@/components/project-gallery"
 import { projects } from "@/lib/portfolio-data"
 import { absoluteUrl, siteConfig } from "@/lib/site-config"
-
-const focusAreas = [
-  "Arabic OCR",
-  "Document AI",
-  "RAG with citations",
-  "AI Agents",
-  "Legal AI",
-  "Insurance",
-  "Trade Finance",
-  "Arabic NLP",
-  "Data Pipelines",
-  "Web Scraping",
-  "FastAPI",
-  "vLLM",
-]
 
 export const revalidate = 3600
 
@@ -90,11 +74,8 @@ export default async function Home() {
       <a href="#projects" className="skip-link">
         Skip to projects
       </a>
-      <Navigation />
-      <Hero github={github} />
-      <div className="hero-marquee" aria-label="Focus areas">
-        <Marquee items={focusAreas} duration={45} />
-      </div>
+      <Hero />
+      <ProjectGallery />
       <About github={github} />
       <Projects />
       <Experience />
