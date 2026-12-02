@@ -8,14 +8,14 @@ const education = [
     field: "Natural Language Processing (Artificial Intelligence)",
     school: "Saad Dahleb Blida University, Blida, Algeria",
     year: "2023",
-    honors: "GPA: 13/20",
+    honors: "",
   },
   {
     degree: "Bachelor's Degree",
     field: "Information Systems and Software Engineering",
     school: "Saad Dahleb Blida University, Blida, Algeria",
     year: "2021",
-    honors: "GPA: 10/20",
+    honors: "",
   },
 ]
 
@@ -65,7 +65,7 @@ export default function Education() {
                   {edu.school} • {edu.year}
                 </p>
                 <p className="text-xs text-muted-foreground mt-2">
-                  {edu.honors}
+              
                 </p>
               </Card>
             ))}

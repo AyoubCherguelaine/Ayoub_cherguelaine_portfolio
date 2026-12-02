@@ -972,13 +972,13 @@ export const experiences: Experience[] = [
     projects: [
       {
         name: "Paseet Chatbot - Geospatial Interactions and LLM Classification Agent",
-        context: "Riyadh - Oct 2024 - Feb 2025 - Part-Time AI Engineer",
+        context: "Riyadh - Oct 2024 - jan 2025 - Part-Time AI Engineer",
         description:
           "Implemented support for geospatial interactions, including adding and processing polygon geometry directly within the chat interface (property boundaries, zones, land selection, etc.), and fine-tuned open-source LLMs to build a custom classification agent for better intent detection and property-related query categorization.",
       },
       {
         name: "Paseetah Platform - Data Quality, GeoAI, and Automation Project",
-        context: "Riyadh - Oct 2024 - Oct 2025 - AI & Data Engineer",
+        context: "Riyadh - jan 2025  - AI & Data Engineer",
         description:
           "Improved legacy datasets (parcels, transactions, roads) by cleaning data, fixing missing information, and harmonizing inconsistent attributes; designed ETL/data pipelines for large-scale real-estate and geospatial data, including scraping, cleaning, deduplication, validation, and performance optimization; applied Machine Learning, LLMs, OCR, and NLP to real-estate and Arabic data, including transaction anomaly detection, Arabic text processing, translation, and information extraction; and developed LLM agents and AI pipelines to extract legal/regulatory rules from building codes and convert unstructured documents into structured, machine-readable data for automated compliance.",
       },
