@@ -806,7 +806,9 @@
 }
 
 .case-study { padding-top: 116px; }
-.case-study-body { max-width: 1120px; margin-inline: auto; }
+.case-study-body,
+.case-study > .contact-section { max-width: 1120px; margin-inline: auto; }
+.case-study > .contact-section { margin-top: clamp(38px, 5vw, 72px); }
 .case-study-topline,
 .case-study-section-header {
   display: flex;

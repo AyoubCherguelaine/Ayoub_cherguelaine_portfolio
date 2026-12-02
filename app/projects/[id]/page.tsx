@@ -4,6 +4,7 @@ import Link from "next/link"
 import { ArrowLeft, ArrowRight, ArrowUpRight, CalendarDays, Code2, ExternalLink, Github, Play, UsersRound } from "lucide-react"
 import { notFound } from "next/navigation"
 
+import Contact from "@/components/contact"
 import { RollingLabel } from "@/components/motion/rolling-label"
 import {
   getProjectById,
@@ -399,6 +400,8 @@ export default async function ProjectDetailsPage({ params }: PageProps) {
           )}
         </nav>
       </article>
+
+      <Contact />
     </main>
   )
 }
